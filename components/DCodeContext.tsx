@@ -101,6 +101,7 @@ export interface DCodeState {
   completedExercises: string[];
   xp: number;
   streakDays: number;
+  lastLearningDay?: string;
   activityLog: ActivityEntry[];
   practiceDrafts: Record<string, string>;
   activeExerciseId: string;
@@ -162,6 +163,7 @@ interface DCodeContextValue {
   markExerciseSolved: (exerciseId: string, title: string, topic: string) => void;
   markLessonCompleted: (lessonId: string) => void;
   resetProgress: () => void;
+  startLocalProfile: (name: string, email: string) => void;
   diagnosticSummary: {
     correctCount: number;
     total: number;
@@ -170,6 +172,14 @@ interface DCodeContextValue {
     gaps: string[];
     recommendedIsland: (typeof ISLANDS)[number];
   };
+}
+
+function learningDay(state: DCodeState) {
+  const now = new Date();
+  const day = (d: Date) => [d.getFullYear(), d.getMonth()+1, d.getDate()].join('-');
+  const today = day(now);
+  now.setDate(now.getDate()-1);
+  return { lastLearningDay: today, streakDays: state.lastLearningDay === today ? state.streakDays : state.lastLearningDay === day(now) ? state.streakDays + 1 : 1 };
 }
 
 const DCodeContext = createContext<DCodeContextValue | null>(null);
@@ -334,6 +344,7 @@ export function DCodeProvider({ children }: { children: React.ReactNode }) {
         const xpDelta = exists ? -60 : 60;
         return {
           ...prev,
+          ...(!exists ? learningDay(prev) : {}),
           completedLessons,
           xp: Math.max(0, prev.xp + xpDelta),
         };
@@ -354,6 +365,7 @@ export function DCodeProvider({ children }: { children: React.ReactNode }) {
         };
         return {
           ...prev,
+          ...learningDay(prev),
           completedExercises: [...prev.completedExercises, exerciseId],
           xp: prev.xp + 40,
           activityLog: [entry, ...prev.activityLog].slice(0, 8),
@@ -375,6 +387,7 @@ export function DCodeProvider({ children }: { children: React.ReactNode }) {
         };
         return {
           ...prev,
+          ...learningDay(prev),
           completedLessons: [...prev.completedLessons, lessonId],
           xp: prev.xp + 60,
           activityLog: [entry, ...prev.activityLog].slice(0, 8),
@@ -402,17 +415,28 @@ export function DCodeProvider({ children }: { children: React.ReactNode }) {
     setState(fresh);
   }, [persist]);
 
+  const startLocalProfile = useCallback((name: string, email: string) => {
+    updateState(prev => {
+      const same = prev.user.email.toLowerCase() === email.toLowerCase();
+      return { ...(same ? prev : DEFAULT_STATE), user: { name, email, loggedIn: true } };
+    });
+  }, [updateState]);
+
   const diagnosticSummary = React.useMemo(() => {
     const questions = getDiagnosticQuestions(state.selectedLanguage);
     const islands = getIslandsForLanguage(state.selectedLanguage);
     let correctCount = 0;
     const topicStats: Record<string, boolean> = {};
+    const counts: Record<string, { correct: number; total: number }> = {};
     questions.forEach((q) => {
       const picked = state.diagAnswers[q.id];
       const isCorrect = picked === q.correct;
       if (isCorrect) correctCount++;
-      topicStats[q.topic] = (topicStats[q.topic] ?? true) && isCorrect;
+      const count = counts[q.topic] ??= { correct: 0, total: 0 };
+      count.total++;
+      if (isCorrect) count.correct++;
     });
+    for (const [topic, count] of Object.entries(counts)) topicStats[topic] = count.correct / count.total >= 0.8;
     const strengths = Object.keys(topicStats).filter((t) => topicStats[t]);
     const gaps = Object.keys(topicStats).filter((t) => !topicStats[t]);
     const recommendedIsland =
@@ -444,6 +468,7 @@ export function DCodeProvider({ children }: { children: React.ReactNode }) {
           markExerciseSolved,
           markLessonCompleted,
           resetProgress,
+          startLocalProfile,
           diagnosticSummary,
         }}
       >

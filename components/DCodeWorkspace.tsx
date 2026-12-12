@@ -22,7 +22,7 @@ export function DCodeWorkspace({
 }: {
   initialView?: DCodeView;
 }) {
-  const { activeView, hydrated, setInitialView, updateState } = useDCode();
+  const { state, activeView, hydrated, setInitialView, updateState, navigate } = useDCode();
 
   useEffect(() => {
     let active = true;
@@ -57,7 +57,11 @@ export function DCodeWorkspace({
     };
   }, [initialView, setInitialView, updateState]);
 
-  const currentView = hydrated ? activeView : initialView;
+  const requiresProfile = activeView !== 'landing' && activeView !== 'auth';
+  useEffect(() => {
+    if (hydrated && requiresProfile && !state.user.loggedIn) navigate('auth');
+  }, [hydrated, requiresProfile, state.user.loggedIn, navigate]);
+  const currentView = !hydrated ? 'landing' : requiresProfile && !state.user.loggedIn ? 'auth' : activeView;
 
   const renderView = (view: DCodeView) => {
     switch (view) {

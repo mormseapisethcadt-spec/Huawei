@@ -2,33 +2,27 @@
 
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Eye, EyeOff } from 'lucide-react';
 import { BlooMascot } from '@/components/BlooMascot';
 import { useDCode } from '@/components/DCodeContext';
 
 export function AuthView() {
-  const { state, updateState, addActivity, navigate } = useDCode();
+  const { state, startLocalProfile, addActivity, navigate } = useDCode();
   const [name, setName] = useState(state.user.name || '');
   const [email, setEmail] = useState(state.user.email || '');
-  const [password, setPassword] = useState('');
-  const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanName = name.trim();
     const cleanEmail = email.trim();
-    if (!cleanName || !cleanEmail.includes('@') || password.length < 6) {
+    if (!cleanName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setError(
-        'Please enter a display name, valid email, and password (6+ characters).'
+        'Please enter a display name and valid email.'
       );
       return;
     }
     setError('');
-    updateState((prev) => ({
-      ...prev,
-      user: { name: cleanName, email: cleanEmail, loggedIn: true },
-    }));
+    startLocalProfile(cleanName, cleanEmail);
     addActivity(`Joined DCode as ${cleanName}`, 'Account');
     navigate('onboarding');
   };
@@ -45,7 +39,7 @@ export function AuthView() {
           <BlooMascot mood="welcoming" size={72} />
           <div className="flex flex-col">
             <h1 className="font-headline text-[22px] leading-[28px] font-semibold text-light-on-surface">
-              Welcome back · Create your account
+              Start a local demo profile
             </h1>
             <p className="text-[13px] text-light-on-surface-variant">
               Student &amp; Instructor adaptive learning workspace — saved locally.
@@ -80,32 +74,6 @@ export function AuthView() {
             />
           </label>
 
-          <label className="flex flex-col gap-1">
-            <span className="text-sm font-semibold text-light-on-surface">
-              Password
-            </span>
-            <div className="relative flex items-center">
-              <input
-                type={showPw ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 6 characters"
-                className="w-full rounded border border-light-outline-variant px-3 py-2 pr-10 text-[15px] bg-light-surface focus:border-light-primary focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPw((v) => !v)}
-                aria-label="Toggle password visibility"
-                className="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface"
-              >
-                {showPw ? (
-                  <EyeOff className="w-4 h-4" />
-                ) : (
-                  <Eye className="w-4 h-4" />
-                )}
-              </button>
-            </div>
-          </label>
 
           {error && (
             <motion.p
@@ -127,7 +95,7 @@ export function AuthView() {
         </form>
 
         <p className="text-[13px] text-light-on-surface-variant text-center">
-          Local Student / Instructor workspace — passwords are never stored or transmitted.
+          Demo only — no verified account or server-side authentication. Switching email resets local progress.
         </p>
       </motion.div>
     </div>
