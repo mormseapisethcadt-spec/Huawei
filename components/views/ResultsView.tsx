@@ -15,15 +15,10 @@ export function ResultsView() {
     diagnosticSummary;
 
   const gapLabel =
-    gaps.length <= 1 ? '1 Gap Detected' : `${gaps.length} Gaps Detected`;
-  const message =
-    gaps.includes('For Loops & Boundaries') || gaps.length <= 1
-      ? `You understand basic ${track.name} loop syntax, but loop stop boundaries caused errors on your check. We tailored your next module to focus on For Loop Boundaries.`
-      : `You showed solid ${track.name} fundamentals in ${
-          strengths.length ? strengths.join(', ') : 'getting started'
-        }, while ${gaps.join(' and ')} need targeted review. We tailored your next module to start with ${
-          recommendedIsland.title
-        }.`;
+    gaps.length === 1 ? '1 Gap Detected' : `${gaps.length} Gaps Detected`;
+  const message = gaps.length === 0
+    ? 'No topic gaps detected in this baseline. Continue learning to strengthen your skills.'
+    : `Topics needing review: ${gaps.join(', ')}. Your recommended module is ${recommendedIsland.title}.`;
 
   const handleStartRecommended = () => {
     const firstLesson = recommendedIsland.lessons[0]?.id || 'for-loops';
@@ -36,7 +31,7 @@ export function ResultsView() {
   };
 
   const handleReview = () => {
-    updateState((prev) => ({ ...prev, diagIndex: 0 }));
+    updateState((prev) => ({ ...prev, diagIndex: 0, diagAnswers: {}, diagSubmitted: false }));
     navigate('diagnosis');
   };
 
@@ -68,7 +63,7 @@ export function ResultsView() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-          {questions.map((q, i) => {
+          {questions.filter((q, i) => questions.findIndex(other => other.topic === q.topic) === i).map((q, i) => {
             const ok = topicStats[q.topic];
             return (
               <motion.div
