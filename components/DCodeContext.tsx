@@ -129,19 +129,11 @@ const DEFAULT_STATE: DCodeState = {
   activeChapterIndex: 0,
   activeGuideEnv: 'loops',
   checkpointAnswers: {},
-  completedLessons: ['first-program', 'program-structure'],
+  completedLessons: [],
   completedExercises: [],
-  xp: 120,
-  streakDays: 4,
-  activityLog: [
-    {
-      id: 'init-1',
-      label:
-        'Misconception Flagged: Loop stopped one iteration early because < was used instead of <= against the upper bound.',
-      topic: 'AI Insight',
-      time: 'Today',
-    },
-  ],
+  xp: 0,
+  streakDays: 0,
+  activityLog: [],
   practiceDrafts: {},
   activeExerciseId: 'sum-evens',
   lastEvalResult: null,
@@ -384,7 +376,7 @@ export function DCodeProvider({ children }: { children: React.ReactNode }) {
         return {
           ...prev,
           completedLessons: [...prev.completedLessons, lessonId],
-          xp: prev.xp + 120,
+          xp: prev.xp + 60,
           activityLog: [entry, ...prev.activityLog].slice(0, 8),
         };
       });
@@ -419,7 +411,7 @@ export function DCodeProvider({ children }: { children: React.ReactNode }) {
       const picked = state.diagAnswers[q.id];
       const isCorrect = picked === q.correct;
       if (isCorrect) correctCount++;
-      topicStats[q.topic] = isCorrect;
+      topicStats[q.topic] = (topicStats[q.topic] ?? true) && isCorrect;
     });
     const strengths = Object.keys(topicStats).filter((t) => topicStats[t]);
     const gaps = Object.keys(topicStats).filter((t) => !topicStats[t]);

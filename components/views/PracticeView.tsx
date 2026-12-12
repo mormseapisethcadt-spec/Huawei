@@ -139,6 +139,8 @@ export function PracticeView() {
 
   const handleEvaluate = async (mode: 'run' | 'submit') => {
     setLoadingMode(mode);
+    setShowEval(false);
+    updateState((prev) => ({ ...prev, lastEvalResult: null }));
     setApiError('');
     setQuickReplyNote('');
     try {
@@ -166,7 +168,7 @@ export function PracticeView() {
         ...prev,
         lastEvalResult: evalResult,
       }));
-      if (evalResult.status === 'Accepted') {
+      if (mode === 'submit' && evalResult.status === 'Accepted') {
         markExerciseSolved(ex.id, ex.title, ex.topic);
       }
       setShowEval(mode === 'submit');
