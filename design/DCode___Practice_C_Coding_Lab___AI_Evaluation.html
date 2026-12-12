@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCode — Practice C Coding Lab &amp; AI Evaluation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19cb8a2850d6db45===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bloo-sky': '#69B9F4',
+        'bloo-sky-light': '#EBF6FE',
+        'ruby': '#E95268',
+        'ruby-light': '#FDECEF',
+        'gold': '#F2BD59',
+        'gold-light': '#FEF8EB',
+        'success': '#287A50',
+        'success-light': '#EAF5EF',
+        'warning': '#956515',
+        'warning-light': '#FDF5E6',
+        'light-primary': '#246BA9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F2FB',
+        'light-on-primary-container': '#142A43',
+        'light-secondary': '#7956BF',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2EEFA',
+        'light-on-secondary-container': '#3B2273',
+        'light-tertiary': '#087F8C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E6F6F8',
+        'light-on-tertiary-container': '#044952',
+        'light-error': '#B43B4D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FBECEF',
+        'light-on-error-container': '#6E1D29',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#142A43',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EDF2F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#142A43',
+        'light-surface-variant': '#E8F2FB',
+        'light-on-surface-variant': '#40566B',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#DCE4EE',
+        'light-inverse-surface': '#142A43',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#69B9F4',
+        'dark-primary': '#69B9F4',
+        'dark-on-primary': '#142A43',
+        'dark-primary-container': '#1D4E7A',
+        'dark-on-primary-container': '#E8F2FB',
+        'dark-secondary': '#B79CED',
+        'dark-on-secondary': '#24114A',
+        'dark-secondary-container': '#4C3085',
+        'dark-on-secondary-container': '#F2EEFA',
+        'dark-tertiary': '#4FD1DF',
+        'dark-on-tertiary': '#03383F',
+        'dark-tertiary-container': '#065C66',
+        'dark-on-tertiary-container': '#E6F6F8',
+        'dark-error': '#F28B99',
+        'dark-on-error': '#54121B',
+        'dark-error-container': '#822634',
+        'dark-on-error-container': '#FBECEF',
+        'dark-background': '#0F2033',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#142A43',
+        'dark-surface-dim': '#0F2033',
+        'dark-surface-bright': '#243F5E',
+        'dark-surface-container-lowest': '#0D1B2C',
+        'dark-surface-container-low': '#142A43',
+        'dark-surface-container': '#1C3552',
+        'dark-surface-container-high': '#264363',
+        'dark-surface-container-highest': '#325275',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1C3552',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2C4B6E',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#142A43',
+        'dark-inverse-primary': '#246BA9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes blooFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .bloo-float { animation: blooFloat 3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bloo-float { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Global Application Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../dcode-app/DCodeApp.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+            <span class="w-8 h-8 rounded bg-bloo-sky border border-light-outline-variant inline-flex items-center justify-center">
+              <span class="w-5 h-3.5 rounded-sm bg-dark-surface inline-flex items-center justify-around px-0.5">
+                <span class="w-1 h-1 rounded-full bg-bloo-sky"></span>
+                <span class="w-1 h-1 rounded-full bg-bloo-sky"></span>
+              </span>
+            </span>
+            <span class="font-headline text-headline-md tracking-tight">DCode</span>
+          </a>
+
+          <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-sm">
+            <a href="../learning-world/LearningWorld.html" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">Learn</a>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg bg-light-primary-container text-light-primary">Practice</button>
+            <a href="../dcode-app/DCodeApp.html" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">Progress</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="voice-toggle-btn" type="button" aria-label="Toggle voice guidance" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span id="voice-icon" class="material-symbols-outlined text-title-md">volume_off</span>
+            <span id="voice-label" class="hidden sm:inline">Voice Off</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../dcode-app/DCodeApp.html" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Log In</a>
+            <a href="../dcode-app/DCodeApp.html" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">Start Learning</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Practice Lab -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Practice Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../learning-world/LearningWorld.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+            Exit Practice
+          </a>
+          <a href="../dcode-app/DCodeApp.html" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-secondary hover:bg-light-secondary-container">Review Module</a>
+          <a href="../guide-workspace/GuideWorkspace.html" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-tertiary hover:bg-light-tertiary-container">Revisit Guide</a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button id="prev-ex-btn" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm hover:bg-light-surface-container-low">Previous Exercise</button>
+          <button id="next-ex-btn" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm hover:bg-light-surface-container-low">Next Exercise</button>
+        </div>
+      </div>
+
+      <!-- Difficulty & Exercise Selector Strip -->
+      <div id="exercise-selector" class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Split-Screen Coding Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start flex-1">
+
+        <!-- Left Pane: Problem Spec + Sample Cases + Bloo Hints (5 cols) -->
+        <section id="problem-pane" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Rendered by JS -->
+        </section>
+
+        <!-- Right Pane: Editable C Editor + Test Console + AI Evaluation (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="bg-dark-surface text-dark-on-surface rounded-xl border border-dark-outline-variant flex flex-col overflow-hidden min-h-[380px]">
+            <div class="px-gutter-lg py-gutter-sm bg-dark-surface-container-lowest border-b border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-bloo-sky font-semibold">main.c</span>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container font-label text-label-sm text-dark-on-surface-variant">C · Simulated</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button id="reset-code-btn" type="button" class="px-gutter-md py-gutter-xs rounded border border-dark-outline text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container">Reset Draft</button>
+                <button id="run-code-btn" type="button" class="px-gutter-md py-gutter-xs rounded border border-bloo-sky text-bloo-sky font-label text-label-sm hover:bg-dark-surface-container">Run Code</button>
+                <button id="submit-code-btn" type="button" class="px-gutter-lg py-gutter-xs rounded bg-success text-light-on-primary font-label text-label-sm hover:opacity-95">Submit Solution</button>
+              </div>
+            </div>
+
+            <div class="flex flex-1 overflow-hidden">
+              <div id="line-numbers" class="py-gutter-md px-gutter-md bg-dark-surface-container-lowest text-dark-outline font-mono text-mono-sm text-right select-none leading-relaxed">
+                <!-- Line numbers -->
+              </div>
+              <textarea id="code-editor" spellcheck="false" aria-label="C Code Editor" class="flex-1 bg-dark-surface text-dark-on-surface font-mono text-mono-sm p-gutter-md border-0 focus:ring-0 resize-none leading-relaxed min-h-[320px]"></textarea>
+            </div>
+          </div>
+
+          <!-- Output Console & Test Results -->
+          <div id="console-pane" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Adaptive AI Evaluation Card -->
+          <div id="evaluation-pane" hidden class="bg-light-surface-container-lowest border-2 border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const EXERCISES = [
+        {
+          id: 'count-n',
+          topic: 'Loops',
+          difficulty: 'Beginner',
+          title: 'Count from 1 to N',
+          description: 'Write a C program that prints the integers from 1 to 5 on a single line, separated by spaces.',
+          constraints: 'Use a for loop with counter i starting at 1.',
+          inputFormat: 'No standard input required (N = 5).',
+          outputFormat: '1 2 3 4 5',
+          sampleExplain: 'Starting at 1 and incrementing by 1 while i <= 5 prints 1, 2, 3, 4, and 5.',
+          starter: `#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        // Print i followed by a space\n    }\n    return 0;\n}`,
+          hints: [
+            'Use printf("%d ", i); inside the loop braces to print each integer.',
+            'Check your condition: i <= 5 ensures 5 is printed before the loop stops.'
+          ],
+          evaluate: (code) => {
+            if (!/for\s*\(/.test(code)) {
+              return { status: 'Wrong Answer', passed: 0, total: 3, category: 'Conceptual Gap', reason: 'No for loop was found in your solution.', hint: 'Add a for (int i = 1; i <= 5; i++) loop to repeat the print statement.', route: 'module' };
+            }
+            if (!/printf\s*\(/.test(code)) {
+              return { status: 'Compilation Error', passed: 0, total: 3, category: 'Syntax', reason: 'Your loop body does not call printf() to output values.', hint: 'Call printf("%d ", i); inside the curly braces.', route: 'practice' };
+            }
+            if (!/5/.test(code)) {
+              return { status: 'Partial Success', passed: 1, total: 3, category: 'Boundary Logic', reason: 'Your loop upper bound does not reach 5.', hint: 'Update your loop condition to i <= 5.', route: 'guide' };
+            }
+            return { status: 'Accepted', passed: 3, total: 3, output: '1 2 3 4 5', category: 'Mastered', reason: 'Clean loop initialization, boundary condition (i <= 5), and formatted output!', route: 'next' };
+          }
+        },
+        {
+          id: 'sum-even',
+          topic: 'Loops',
+          difficulty: 'Intermediate',
+          title: 'Sum of Even Numbers',
+          description: 'Compute and print the sum of all even numbers from 2 to 10 (2 + 4 + 6 + 8 + 10 = 30).',
+          constraints: 'Initialize int sum = 0; before the loop and print the total once after the loop.',
+          inputFormat: 'No standard input required.',
+          outputFormat: 'Sum = 30',
+          sampleExplain: 'Each pass adds i (2, 4, 6, 8, 10) into the accumulator variable sum.',
+          starter: `#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 2; i <= 10; i += 2) {\n        // Add i to sum\n    }\n    printf("Sum = %d", sum);\n    return 0;\n}`,
+          hints: [
+            'Inside the loop body, update sum using sum = sum + i; or sum += i;.',
+            'Keep printf("Sum = %d", sum); outside the loop so it prints only the final total.'
+          ],
+          evaluate: (code) => {
+            if (!/sum\s*(\+=|=\s*sum\s*\+)/.test(code)) {
+              return { status: 'Wrong Answer', passed: 1, total: 3, category: 'Accumulator Logic', reason: 'sum is initialized to 0, but i is never accumulated into sum.', hint: 'Add sum += i; inside the for loop body.', route: 'module' };
+            }
+            return { status: 'Accepted', passed: 3, total: 3, output: 'Sum = 30', category: 'Mastered', reason: 'Great use of an accumulator variable and step increment (i += 2)!', route: 'next' };
+          }
+        },
+        {
+          id: 'prime-check',
+          topic: 'Loops',
+          difficulty: 'Hard',
+          title: 'Prime Number Check',
+          description: 'Determine whether n = 17 is a prime number by testing divisors from 2 to n - 1, then print "Prime" or "Not Prime".',
+          constraints: 'Use a flag variable int isPrime = 1; and the modulo operator (n % i == 0).',
+          inputFormat: 'n = 17',
+          outputFormat: 'Prime',
+          sampleExplain: 'Since no integer between 2 and 16 divides 17 evenly, isPrime remains 1 and prints "Prime".',
+          starter: `#include <stdio.h>\n\nint main() {\n    int n = 17;\n    int isPrime = 1;\n    for (int i = 2; i < n; i++) {\n        if (n % i == 0) {\n            isPrime = 0;\n        }\n    }\n    // Print Prime or Not Prime\n    return 0;\n}`,
+          hints: [
+            'After the loop finishes, check if (isPrime == 1) printf("Prime"); else printf("Not Prime");.',
+            'Do not print inside the loop—wait until all candidate divisors have been tested.'
+          ],
+          evaluate: (code) => {
+            if (!/printf\s*\(/.test(code)) {
+              return { status: 'Wrong Answer', passed: 1, total: 3, category: 'Output Condition', reason: 'Missing printf() statement after the divisor loop.', hint: 'Add if (isPrime == 1) printf("Prime"); else printf("Not Prime"); after the loop.', route: 'guide' };
+            }
+            return { status: 'Accepted', passed: 3, total: 3, output: 'Prime', category: 'Mastered', reason: 'Divisor loop and boolean flag pattern implemented cleanly!', route: 'next' };
+          }
+        }
+      ];
+
+      let activeIdx = 0;
+      const drafts = {};
+      let hintLevel = 0;
+      let lastResult = null;
+      let showEval = false;
+      let voiceEnabled = false;
+
+      function renderBloo(mood = 'idle', size = 56) {
+        let leftEye = `<rect x="44" y="45" width="10" height="14" rx="5" fill="#69B9F4"/>`;
+        let rightEye = `<rect x="66" y="45" width="10" height="14" rx="5" fill="#69B9F4"/>`;
+        let mouth = `<path d="M51 67 Q60 73 69 67" stroke="#69B9F4" stroke-width="3.5" stroke-linecap="round" fill="none"/>`;
+        let antColor = '#F2BD59';
+        if (mood === 'celebrating') {
+          leftEye = `<path d="M43 52 Q49 44 55 52" stroke="#F2BD59" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+          rightEye = `<path d="M65 52 Q71 44 77 52" stroke="#F2BD59" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+          mouth = `<path d="M49 65 Q60 76 71 65" stroke="#F2BD59" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+        } else if (mood === 'thinking') {
+          leftEye = `<circle cx="49" cy="50" r="5" fill="#69B9F4"/>`;
+          rightEye = `<rect x="65" y="48" width="11" height="4" rx="2" fill="#69B9F4"/>`;
+          antColor = '#7956BF';
+        } else if (mood === 'encouraging') {
+          leftEye = `<circle cx="49" cy="51" r="5" fill="#F2BD59"/>`;
+          rightEye = `<circle cx="71" cy="48" r="6" fill="#F2BD59"/>`;
+          antColor = '#E95268';
+        }
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 120 120" class="bloo-float" role="img" aria-label="Bloo (${mood})">
+            <line x1="60" y1="22" x2="60" y2="11" stroke="#142A43" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="60" cy="9" r="5" fill="${antColor}" stroke="#142A43" stroke-width="2"/>
+            <rect x="40" y="96" width="14" height="16" rx="7" fill="#3B8FD0"/>
+            <rect x="66" y="96" width="14" height="16" rx="7" fill="#3B8FD0"/>
+            <rect x="12" y="54" width="12" height="28" rx="6" fill="#4BA3E3"/>
+            <rect x="96" y="54" width="12" height="28" rx="6" fill="#4BA3E3"/>
+            <rect x="24" y="22" width="72" height="78" rx="22" fill="#69B9F4" stroke="#246BA9" stroke-width="2.5"/>
+            <rect x="33" y="34" width="54" height="46" rx="14" fill="#142A43"/>
+            ${leftEye}
+            ${rightEye}
+            ${mouth}
+            <rect x="50" y="86" width="20" height="5" rx="2.5" fill="#E8F2FB" opacity="0.85"/>
+          </svg>
+        `;
+      }
+
+      function updateLineNumbers(text) {
+        const lines = Math.max(text.split('\n').length, 12);
+        document.getElementById('line-numbers').innerHTML = Array.from({ length: lines }, (_, i) => `<div>${i + 1}</div>`).join('');
+      }
+
+      function render() {
+        const ex = EXERCISES[activeIdx];
+        const code = drafts[ex.id] !== undefined ? drafts[ex.id] : ex.starter;
+
+        // Exercise selector
+        document.getElementById('exercise-selector').innerHTML = EXERCISES.map((item, idx) => {
+          const active = idx === activeIdx;
+          const diffColor = item.difficulty === 'Beginner' ? 'text-success' : (item.difficulty === 'Intermediate' ? 'text-warning' : 'text-light-error');
+          return `
+            <button type="button" data-ex-idx="${idx}" class="ex-btn px-gutter-lg py-gutter-sm rounded-md border ${active ? 'border-light-primary bg-light-primary-container text-light-on-surface font-semibold' : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low'} font-label text-label-sm inline-flex items-center gap-gutter-sm transition-colors duration-state-change">
+              <span class="${diffColor}">${item.difficulty}</span>
+              <span>·</span>
+              <span>${item.title}</span>
+            </button>
+          `;
+        }).join('');
+
+        // Problem pane
+        document.getElementById('problem-pane').innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-secondary font-label text-label-sm">${ex.topic} · ${ex.difficulty}</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Exercise ${activeIdx + 1} of ${EXERCISES.length}</span>
+          </div>
+
+          <h1 class="font-headline text-headline-lg text-light-on-surface">${ex.title}</h1>
+          <p class="font-body text-body-md text-light-on-surface leading-relaxed">${ex.description}</p>
+
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm font-body text-body-sm">
+            <div><strong class="text-light-on-surface">Constraints:</strong> <span class="text-light-on-surface-variant">${ex.constraints}</span></div>
+            <div><strong class="text-light-on-surface">Input Format:</strong> <span class="text-light-on-surface-variant">${ex.inputFormat}</span></div>
+            <div><strong class="text-light-on-surface">Expected Output:</strong> <code class="font-mono text-success font-semibold">${ex.outputFormat}</code></div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant text-light-on-surface-variant">${ex.sampleExplain}</div>
+          </div>
+
+          ${hintLevel > 0 ? `
+            <div class="p-gutter-md rounded-lg bg-warning-light border border-warning flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-warning">lightbulb</span>
+              <div class="font-body text-body-sm text-light-on-surface">
+                <strong>Hint ${hintLevel}:</strong> ${ex.hints[Math.min(hintLevel - 1, ex.hints.length - 1)]}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="mt-auto pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+            <button id="get-hint-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded border border-warning bg-warning-light text-warning font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md">lightbulb</span>
+              Get Hint
+            </button>
+            <div class="flex items-center gap-gutter-sm">
+              ${renderBloo(hintLevel > 0 ? 'thinking' : 'idle', 50)}
+            </div>
+          </div>
+        `;
+
+        // Editor
+        const editor = document.getElementById('code-editor');
+        editor.value = code;
+        updateLineNumbers(code);
+
+        // Console pane
+        const consolePane = document.getElementById('console-pane');
+        if (!lastResult) {
+          consolePane.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Simulated Output Console</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Ready</span>
+            </div>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">Click Run Code to preview output, or Submit Solution for AI evaluation.</p>
+          `;
+        } else {
+          const ok = lastResult.status === 'Accepted';
+          consolePane.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Simulated Output Console</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full ${ok ? 'bg-success-light text-success' : 'bg-light-error-container text-light-error'} font-label text-label-sm">${lastResult.status} · ${lastResult.passed}/${lastResult.total} tests</span>
+            </div>
+            <pre class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md">${lastResult.output || lastResult.reason}</pre>
+          `;
+        }
+
+        // Evaluation pane
+        const evalPane = document.getElementById('evaluation-pane');
+        if (showEval && lastResult) {
+          const ok = lastResult.status === 'Accepted';
+          evalPane.hidden = false;
+          evalPane.className = `bg-light-surface-container-lowest border-2 ${ok ? 'border-success' : 'border-warning'} rounded-xl p-gutter-xl flex flex-col gap-gutter-lg`;
+          evalPane.innerHTML = `
+            <div class="flex flex-col sm:flex-row items-center gap-gutter-lg">
+              ${renderBloo(ok ? 'celebrating' : 'encouraging', 84)}
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full ${ok ? 'bg-success-light text-success' : 'bg-warning-light text-warning'} font-label text-label-sm">AI Evaluation (Simulated)</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">${lastResult.category}</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">${ok ? 'Great job—all test cases passed!' : 'Almost there—let\'s inspect what happened'}</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${lastResult.reason}</p>
+              </div>
+            </div>
+
+            ${lastResult.hint ? `
+              <div class="p-gutter-md rounded bg-warning-light border border-warning font-body text-body-sm text-light-on-surface">
+                <strong>Recommended Next Step:</strong> ${lastResult.hint}
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              ${ok
+                ? `<button id="eval-next-btn" type="button" class="px-gutter-lg py-gutter-sm rounded bg-success text-light-on-primary font-label text-label-lg">Try Next Exercise</button>`
+                : `<button id="eval-retry-btn" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Retry Exercise</button>`
+              }
+              <a href="../dcode-app/DCodeApp.html" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg">Review Concept</a>
+              <a href="../guide-workspace/GuideWorkspace.html" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg">Revisit Guide</a>
+            </div>
+          `;
+          const nextBtn = document.getElementById('eval-next-btn');
+          if (nextBtn) nextBtn.onclick = () => { activeIdx = (activeIdx + 1) % EXERCISES.length; hintLevel = 0; lastResult = null; showEval = false; render(); };
+          const retryBtn = document.getElementById('eval-retry-btn');
+          if (retryBtn) retryBtn.onclick = () => { showEval = false; render(); document.getElementById('code-editor').focus(); };
+        } else {
+          evalPane.hidden = true;
+        }
+
+        // Bind dynamic buttons
+        document.querySelectorAll('.ex-btn').forEach(btn => {
+          btn.onclick = () => {
+            activeIdx = Number(btn.dataset.exIdx);
+            hintLevel = 0;
+            lastResult = null;
+            showEval = false;
+            render();
+          };
+        });
+        document.getElementById('get-hint-btn').onclick = () => { hintLevel++; render(); };
+      }
+
+      document.getElementById('code-editor').addEventListener('input', (e) => {
+        const ex = EXERCISES[activeIdx];
+        drafts[ex.id] = e.target.value;
+        updateLineNumbers(e.target.value);
+      });
+
+      document.getElementById('reset-code-btn').onclick = () => {
+        const ex = EXERCISES[activeIdx];
+        drafts[ex.id] = ex.starter;
+        lastResult = null;
+        showEval = false;
+        render();
+      };
+
+      document.getElementById('run-code-btn').onclick = () => {
+        const ex = EXERCISES[activeIdx];
+        const code = drafts[ex.id] !== undefined ? drafts[ex.id] : ex.starter;
+        lastResult = ex.evaluate(code);
+        showEval = false;
+        render();
+      };
+
+      document.getElementById('submit-code-btn').onclick = () => {
+        const ex = EXERCISES[activeIdx];
+        const code = drafts[ex.id] !== undefined ? drafts[ex.id] : ex.starter;
+        lastResult = ex.evaluate(code);
+        showEval = true;
+        render();
+      };
+
+      document.getElementById('prev-ex-btn').onclick = () => {
+        activeIdx = (activeIdx - 1 + EXERCISES.length) % EXERCISES.length;
+        hintLevel = 0; lastResult = null; showEval = false; render();
+      };
+      document.getElementById('next-ex-btn').onclick = () => {
+        activeIdx = (activeIdx + 1) % EXERCISES.length;
+        hintLevel = 0; lastResult = null; showEval = false; render();
+      };
+
+      document.getElementById('voice-toggle-btn').onclick = () => {
+        voiceEnabled = !voiceEnabled;
+        document.getElementById('voice-icon').textContent = voiceEnabled ? 'volume_up' : 'volume_off';
+        document.getElementById('voice-label').textContent = voiceEnabled ? 'Voice On' : 'Voice Off';
+      };
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

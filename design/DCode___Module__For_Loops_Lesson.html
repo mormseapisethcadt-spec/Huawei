@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCode — Module: For Loops Lesson</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19cb8a2850d6db45===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bloo-sky': '#69B9F4',
+        'bloo-sky-light': '#EBF6FE',
+        'ruby': '#E95268',
+        'ruby-light': '#FDECEF',
+        'gold': '#F2BD59',
+        'gold-light': '#FEF8EB',
+        'success': '#287A50',
+        'success-light': '#EAF5EF',
+        'warning': '#956515',
+        'warning-light': '#FDF5E6',
+        'light-primary': '#246BA9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F2FB',
+        'light-on-primary-container': '#142A43',
+        'light-secondary': '#7956BF',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2EEFA',
+        'light-on-secondary-container': '#3B2273',
+        'light-tertiary': '#087F8C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E6F6F8',
+        'light-on-tertiary-container': '#044952',
+        'light-error': '#B43B4D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FBECEF',
+        'light-on-error-container': '#6E1D29',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#142A43',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EDF2F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#142A43',
+        'light-surface-variant': '#E8F2FB',
+        'light-on-surface-variant': '#40566B',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#DCE4EE',
+        'light-inverse-surface': '#142A43',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#69B9F4',
+        'dark-primary': '#69B9F4',
+        'dark-on-primary': '#142A43',
+        'dark-primary-container': '#1D4E7A',
+        'dark-on-primary-container': '#E8F2FB',
+        'dark-secondary': '#B79CED',
+        'dark-on-secondary': '#24114A',
+        'dark-secondary-container': '#4C3085',
+        'dark-on-secondary-container': '#F2EEFA',
+        'dark-tertiary': '#4FD1DF',
+        'dark-on-tertiary': '#03383F',
+        'dark-tertiary-container': '#065C66',
+        'dark-on-tertiary-container': '#E6F6F8',
+        'dark-error': '#F28B99',
+        'dark-on-error': '#54121B',
+        'dark-error-container': '#822634',
+        'dark-on-error-container': '#FBECEF',
+        'dark-background': '#0F2033',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#142A43',
+        'dark-surface-dim': '#0F2033',
+        'dark-surface-bright': '#243F5E',
+        'dark-surface-container-lowest': '#0D1B2C',
+        'dark-surface-container-low': '#142A43',
+        'dark-surface-container': '#1C3552',
+        'dark-surface-container-high': '#264363',
+        'dark-surface-container-highest': '#325275',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1C3552',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2C4B6E',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#142A43',
+        'dark-inverse-primary': '#246BA9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes blooFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .bloo-float { animation: blooFloat 3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bloo-float { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Global Application Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../dcode-app/DCodeApp.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+            <span class="w-8 h-8 rounded bg-bloo-sky border border-light-outline-variant inline-flex items-center justify-center">
+              <span class="w-5 h-3.5 rounded-sm bg-dark-surface inline-flex items-center justify-around px-0.5">
+                <span class="w-1 h-1 rounded-full bg-bloo-sky"></span>
+                <span class="w-1 h-1 rounded-full bg-bloo-sky"></span>
+              </span>
+            </span>
+            <span class="font-headline text-headline-md tracking-tight">DCode</span>
+          </a>
+
+          <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg bg-light-primary-container text-light-primary">Learn</button>
+            <a href="../practice-lab/PracticeLab.html" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">Practice</a>
+            <a href="../dcode-app/DCodeApp.html" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">Progress</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="voice-toggle-btn" type="button" aria-label="Toggle voice guidance" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span id="voice-icon" class="material-symbols-outlined text-title-md">volume_off</span>
+            <span id="voice-label" class="hidden sm:inline">Voice Off</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../dcode-app/DCodeApp.html" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Log In</a>
+            <a href="../dcode-app/DCodeApp.html" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">Start Learning</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Module Reader -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Module Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../learning-world/LearningWorld.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+            Return to Learning World
+          </a>
+          <div>
+            <span id="chapter-counter" class="font-label text-label-sm text-light-secondary">Loops Island · Chapter 1 of 10</span>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">For Loops in C</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Lesson progress</span>
+            <div class="w-36 h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="lesson-progress-bar" class="h-full bg-light-secondary transition-all duration-surface-enter" style="width: 10%"></div>
+            </div>
+          </div>
+          <a href="../guide-workspace/GuideWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-tertiary text-light-on-tertiary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-title-md">play_circle</span>
+            Start Guide
+          </a>
+        </div>
+      </div>
+
+      <!-- Sidebar + Lesson Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Chapter Sidebar (3 cols) -->
+        <aside class="lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant uppercase">Module Chapters</span>
+          <div id="chapter-sidebar" class="flex flex-col gap-gutter-xs">
+            <!-- Rendered by JS -->
+          </div>
+        </aside>
+
+        <!-- Chapter Body (9 cols) -->
+        <article id="chapter-article" class="lg:col-span-9 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Rendered by JS -->
+        </article>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const CHAPTERS = [
+        {
+          title: '1. Why Repetition Matters',
+          objectives: ['Distinguish sequence, selection, and iteration', 'Recognize when repetition replaces manual statements'],
+          prereq: 'Variables and printf()',
+          intro: 'Suppose Bloo needs to walk 4 tiles forward to pick up a ruby—or 500 tiles across an entire island. Writing moveForward(); 500 times is error-prone and impossible to maintain.',
+          body: 'Programming languages solve this with <strong>iteration</strong>: writing an instruction once and letting a loop repeat it automatically. Together with <strong>sequence</strong> (one line after another) and <strong>selection</strong> (if/else branching), iteration completes the three core building blocks of C.',
+          callout: { tone: 'info', text: 'Rule of thumb: whenever you find yourself copying and pasting the same statement with only a number changing, a loop is the cleaner solution.' }
+        },
+        {
+          title: '2. Structure of a For Loop',
+          objectives: ['Identify initialization, condition, update, and loop body', 'Read formal C for-loop syntax'],
+          prereq: 'Chapter 1',
+          intro: 'C groups all three loop controls inside parentheses right after the for keyword, followed by curly braces for the body.',
+          body: 'Each part of the header has one clear job:',
+          syntax: `for (initialization; condition; update) {\n    // loop body: runs each time condition is true\n}`,
+          annotations: [
+            { code: 'int i = 0;', desc: 'Initialization — runs once before the loop starts to create the counter.' },
+            { code: 'i < 4;', desc: 'Condition — tested before every pass. When false, the loop exits.' },
+            { code: 'i++', desc: 'Update — runs after each pass to advance the counter by 1.' }
+          ]
+        },
+        {
+          title: '3. Execution Order',
+          objectives: ['Trace the exact order C evaluates a for loop'],
+          prereq: 'Chapter 2',
+          intro: 'A common beginner misconception is thinking i++ runs before the loop body on the first pass.',
+          body: 'In C, initialization happens once. Then each pass follows a strict cycle: <strong>1) Check Condition → 2) Run Body → 3) Run Update</strong>. Only when the condition becomes false does control jump past the closing brace.',
+          code: `for (int i = 0; i < 3; i++) {\n    printf("Step %d\\n", i);\n}`,
+          output: 'Step 0\nStep 1\nStep 2'
+        },
+        {
+          title: '4. Iteration Counting',
+          objectives: ['Count exact iterations from start and end bounds'],
+          prereq: 'Chapter 3',
+          intro: 'Counting how many times a loop runs prevents off-by-one bugs when working with arrays and grids.',
+          body: 'When starting at <code>0</code> with <code>i &lt; N</code>, the loop runs exactly <strong>N times</strong> (for <code>0, 1, ..., N-1</code>). When starting at <code>1</code> with <code>i &lt;= N</code>, it also runs <strong>N times</strong> (for <code>1, 2, ..., N</code>).',
+          callout: { tone: 'success', text: 'Quick formula: for (int i = 0; i < N; i++) always executes N iterations.' }
+        },
+        {
+          title: '5. Accumulator Variables (Sum 1–5)',
+          objectives: ['Use an accumulator variable inside a loop', 'Trace a complete C program producing Sum = 15'],
+          prereq: 'Chapters 1–4',
+          intro: 'Loops become truly useful when each pass updates a running total—called an accumulator variable.',
+          body: 'This complete C program calculates the sum of integers from 1 to 5 and prints <code>Sum = 15</code>:',
+          code: `#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 5; i++) {\n        sum = sum + i;\n    }\n    printf("Sum = %d\\n", sum);\n    return 0;\n}`,
+          output: 'Sum = 15',
+          trace: [
+            { pass: 'Before loop', i: '—', sum: '0', cond: '—' },
+            { pass: 'Pass 1', i: '1', sum: '0 + 1 = 1', cond: '1 <= 5 (true)' },
+            { pass: 'Pass 2', i: '2', sum: '1 + 2 = 3', cond: '2 <= 5 (true)' },
+            { pass: 'Pass 3', i: '3', sum: '3 + 3 = 6', cond: '3 <= 5 (true)' },
+            { pass: 'Pass 4', i: '4', sum: '6 + 4 = 10', cond: '4 <= 5 (true)' },
+            { pass: 'Pass 5', i: '5', sum: '10 + 5 = 15', cond: '5 <= 5 (true)' },
+            { pass: 'Exit', i: '6', sum: '15', cond: '6 <= 5 (false)' }
+          ]
+        },
+        {
+          title: '6. Counting Backward & Step Sizes',
+          objectives: ['Write countdown loops with i--', 'Change increment values using i += 2'],
+          prereq: 'Chapter 5',
+          intro: 'The update expression does not have to be i++. You can count down or skip values.',
+          body: 'Use <code>i--</code> to count backward from 5 to 1, or <code>i += 2</code> to step through even numbers.',
+          code: `for (int i = 5; i >= 1; i--) {\n    printf("%d ", i);\n}`,
+          output: '5 4 3 2 1'
+        },
+        {
+          title: '7. Mistake: Off-by-One Errors',
+          objectives: ['Spot and fix < versus <= boundary mistakes'],
+          prereq: 'Chapter 4',
+          intro: 'Off-by-one errors happen when a loop runs one time too many or one time too few.',
+          body: 'Compare these two headers carefully:',
+          mistakes: [
+            {
+              title: 'Using <= when starting at 0',
+              bad: 'for (int i = 0; i <= 4; i++) // runs 5 times!',
+              good: 'for (int i = 0; i < 4; i++)  // runs 4 times',
+              note: 'Starting at 0 with <= 4 includes 0, 1, 2, 3, and 4.'
+            }
+          ]
+        },
+        {
+          title: '8. Mistake: Extra Semicolon & Infinite Loops',
+          objectives: ['Identify empty-body semicolon bugs', 'Prevent conditions that never become false'],
+          prereq: 'Chapter 7',
+          intro: 'Two syntax traps can silently break a C loop.',
+          body: 'Putting a semicolon immediately after the <code>for (...)</code> header terminates the loop with an empty body, and forgetting to update the counter creates an infinite loop.',
+          mistakes: [
+            {
+              title: 'Trailing semicolon after header',
+              bad: 'for (int i = 0; i < 4; i++);\n    printf("Hi\\n");',
+              good: 'for (int i = 0; i < 4; i++) {\n    printf("Hi\\n");\n}',
+              note: 'In the incorrect version, printf("Hi") executes only once after the empty loop finishes.'
+            }
+          ]
+        },
+        {
+          title: '9. Practical Applications & Next Concepts',
+          objectives: ['Connect for loops to arrays and functions'],
+          prereq: 'Chapters 1–8',
+          intro: 'Once you master for loops, you unlock almost every multi-item algorithm in C.',
+          body: 'In upcoming islands, you will use <code>for</code> loops to traverse <strong>Arrays</strong> (<code>arr[i]</code>), build 2D grids with <strong>Nested Loops</strong>, and repeat calculations inside reusable <strong>Functions</strong>.',
+          callout: { tone: 'info', text: 'Next up after this lesson: Bloo\'s Ruby Adventure in the Interactive Guide, where you can watch x = x + 1 animate live.' }
+        },
+        {
+          title: '10. Knowledge Checkpoint & Summary',
+          objectives: ['Predict the output of a step-2 loop before entering the Guide'],
+          prereq: 'Chapters 1–9',
+          intro: 'Test your understanding with one final prediction question before launching Bloo\'s Ruby Adventure.',
+          body: 'Look closely at the initialization, condition, and <code>i += 2</code> update below:',
+          checkpoint: {
+            question: 'What does this loop print?',
+            code: `for (int i = 0; i < 6; i += 2) {\n    printf("%d ", i);\n}`,
+            options: ['0 2 4', '0 2 4 6', '2 4 6', '0 1 2 3 4 5'],
+            correct: 0,
+            explain: 'i starts at 0 (prints 0), becomes 2 (prints 2), becomes 4 (prints 4), and then becomes 6 where 6 < 6 is false.'
+          }
+        }
+      ];
+
+      let activeCh = 0;
+      let visited = new Set([0]);
+      let cpAnswer = null;
+      let voiceOn = false;
+
+      function renderBloo(mood = 'idle', size = 56) {
+        let leftEye = `<rect x="44" y="45" width="10" height="14" rx="5" fill="#69B9F4"/>`;
+        let rightEye = `<rect x="66" y="45" width="10" height="14" rx="5" fill="#69B9F4"/>`;
+        let mouth = `<path d="M51 67 Q60 73 69 67" stroke="#69B9F4" stroke-width="3.5" stroke-linecap="round" fill="none"/>`;
+        if (mood === 'celebrating') {
+          leftEye = `<path d="M43 52 Q49 44 55 52" stroke="#F2BD59" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+          rightEye = `<path d="M65 52 Q71 44 77 52" stroke="#F2BD59" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+          mouth = `<path d="M49 65 Q60 76 71 65" stroke="#F2BD59" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+        }
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 120 120" class="bloo-float" role="img" aria-label="Bloo (${mood})">
+            <line x1="60" y1="22" x2="60" y2="11" stroke="#142A43" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="60" cy="9" r="5" fill="#F2BD59" stroke="#142A43" stroke-width="2"/>
+            <rect x="40" y="96" width="14" height="16" rx="7" fill="#3B8FD0"/>
+            <rect x="66" y="96" width="14" height="16" rx="7" fill="#3B8FD0"/>
+            <rect x="12" y="54" width="12" height="28" rx="6" fill="#4BA3E3"/>
+            <rect x="96" y="54" width="12" height="28" rx="6" fill="#4BA3E3"/>
+            <rect x="24" y="22" width="72" height="78" rx="22" fill="#69B9F4" stroke="#246BA9" stroke-width="2.5"/>
+            <rect x="33" y="34" width="54" height="46" rx="14" fill="#142A43"/>
+            ${leftEye}
+            ${rightEye}
+            ${mouth}
+            <rect x="50" y="86" width="20" height="5" rx="2.5" fill="#E8F2FB" opacity="0.85"/>
+          </svg>
+        `;
+      }
+
+      function render() {
+        const ch = CHAPTERS[activeCh];
+        document.getElementById('chapter-counter').textContent = `Loops Island · Chapter ${activeCh + 1} of ${CHAPTERS.length}`;
+        document.getElementById('lesson-progress-bar').style.width = `${(visited.size / CHAPTERS.length) * 100}%`;
+
+        // Sidebar
+        document.getElementById('chapter-sidebar').innerHTML = CHAPTERS.map((c, idx) => {
+          const isAct = idx === activeCh;
+          const isVis = visited.has(idx);
+          return `
+            <button type="button" data-ch="${idx}" class="ch-btn w-full text-left px-gutter-md py-gutter-sm rounded font-body text-body-sm flex items-center justify-between gap-gutter-xs ${isAct ? 'bg-light-primary text-light-on-primary font-semibold' : 'text-light-on-surface hover:bg-light-surface-container'} transition-colors duration-state-change">
+              <span>${c.title}</span>
+              ${!isAct && isVis ? '<span class="material-symbols-outlined text-body-sm text-success">check</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        // Article
+        const art = document.getElementById('chapter-article');
+        art.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-secondary">Learning Objectives</span>
+              <ul class="list-disc list-inside font-body text-body-sm text-light-on-surface-variant">
+                ${ch.objectives.map(o => `<li>${o}</li>`).join('')}
+              </ul>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <strong>Prerequisites:</strong> ${ch.prereq}
+            </span>
+          </div>
+
+          <h2 class="font-headline text-headline-lg text-light-on-surface">${ch.title}</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">${ch.intro}</p>
+          <p class="font-body text-body-md text-light-on-surface leading-relaxed max-w-prose">${ch.body}</p>
+
+          ${ch.syntax ? `
+            <pre class="bg-dark-surface text-dark-on-surface rounded-lg p-gutter-lg font-mono text-mono-sm overflow-x-auto">${ch.syntax.replace(/</g, '&lt;')}</pre>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              ${ch.annotations.map(a => `
+                <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <code class="font-mono text-mono-sm text-light-primary font-semibold">${a.code.replace(/</g, '&lt;')}</code>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">${a.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${ch.code ? `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <pre class="md:col-span-2 bg-dark-surface text-dark-on-surface rounded-lg p-gutter-lg font-mono text-mono-sm overflow-x-auto">${ch.code.replace(/</g, '&lt;')}</pre>
+              <div class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Expected Output</span>
+                <pre class="font-mono text-mono-sm text-success font-semibold">${ch.output}</pre>
+              </div>
+            </div>
+          ` : ''}
+
+          ${ch.trace ? `
+            <div class="overflow-x-auto border border-light-outline-variant rounded-lg">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                  <tr><th class="p-gutter-md">Step</th><th class="p-gutter-md">i</th><th class="p-gutter-md">sum</th><th class="p-gutter-md">Condition</th></tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant font-mono text-mono-sm">
+                  ${ch.trace.map(r => `<tr><td class="p-gutter-md font-body">${r.pass}</td><td class="p-gutter-md">${r.i}</td><td class="p-gutter-md">${r.sum}</td><td class="p-gutter-md">${r.cond}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          ${ch.mistakes ? `
+            <div class="flex flex-col gap-gutter-md">
+              ${ch.mistakes.map(m => `
+                <div class="border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                  <h3 class="font-title text-title-md text-light-on-surface">${m.title}</h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                    <div class="p-gutter-md rounded bg-light-error-container border border-light-error">
+                      <span class="font-label text-label-sm text-light-error">Incorrect</span>
+                      <pre class="mt-gutter-xs font-mono text-mono-sm text-light-on-error-container overflow-x-auto">${m.bad.replace(/</g, '&lt;')}</pre>
+                    </div>
+                    <div class="p-gutter-md rounded bg-success-light border border-success">
+                      <span class="font-label text-label-sm text-success">Corrected</span>
+                      <pre class="mt-gutter-xs font-mono text-mono-sm text-light-on-surface overflow-x-auto">${m.good.replace(/</g, '&lt;')}</pre>
+                    </div>
+                  </div>
+                  <p class="px-gutter-md py-gutter-xs rounded bg-warning-light text-warning font-body text-body-sm"><strong>Reminder:</strong> ${m.note}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${ch.callout ? `
+            <div class="p-gutter-md rounded-lg ${ch.callout.tone === 'success' ? 'bg-success-light border border-success' : 'bg-light-primary-container border border-light-primary'} font-body text-body-sm text-light-on-surface">
+              ${ch.callout.text}
+            </div>
+          ` : ''}
+
+          ${ch.checkpoint ? `
+            <div class="p-gutter-xl rounded-xl bg-light-secondary-container border border-light-secondary flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary uppercase">Interactive Knowledge Checkpoint</span>
+                ${renderBloo(cpAnswer === ch.checkpoint.correct ? 'celebrating' : 'idle', 52)}
+              </div>
+              <p class="font-title text-title-md text-light-on-surface">${ch.checkpoint.question}</p>
+              <pre class="bg-dark-surface text-dark-on-surface rounded-md p-gutter-md font-mono text-mono-sm">${ch.checkpoint.code.replace(/</g, '&lt;')}</pre>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                ${ch.checkpoint.options.map((opt, idx) => `
+                  <button type="button" data-cp="${idx}" class="cp-btn px-gutter-md py-gutter-sm rounded border ${cpAnswer === idx ? 'border-light-secondary bg-light-surface-container-lowest font-semibold' : 'border-light-outline-variant bg-light-surface-container-lowest'} font-mono text-mono-sm text-left">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              ${cpAnswer !== null ? `
+                <div class="p-gutter-md rounded ${cpAnswer === ch.checkpoint.correct ? 'bg-success-light border border-success' : 'bg-light-error-container border border-light-error'} font-body text-body-sm">
+                  <strong>${cpAnswer === ch.checkpoint.correct ? 'Correct!' : 'Not quite:'}</strong> ${ch.checkpoint.explain}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="pt-gutter-lg border-t border-light-outline-variant flex items-center justify-between">
+            <button id="prev-ch-btn" type="button" ${activeCh === 0 ? 'disabled' : ''} class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg disabled:opacity-40 hover:bg-light-surface-container-low">Previous Chapter</button>
+            ${activeCh < CHAPTERS.length - 1
+              ? `<button id="next-ch-btn" type="button" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">Next Chapter</button>`
+              : `<a href="../guide-workspace/GuideWorkspace.html" class="px-gutter-xl py-gutter-sm rounded bg-light-tertiary text-light-on-tertiary font-label text-label-lg hover:opacity-95">Start Guide: Bloo's Ruby Adventure</a>`
+            }
+          </div>
+        `;
+
+        // Bind events
+        document.querySelectorAll('.ch-btn').forEach(b => {
+          b.onclick = () => {
+            activeCh = Number(b.dataset.ch);
+            visited.add(activeCh);
+            render();
+          };
+        });
+        document.querySelectorAll('.cp-btn').forEach(b => {
+          b.onclick = () => { cpAnswer = Number(b.dataset.cp); render(); };
+        });
+        const prevBtn = document.getElementById('prev-ch-btn');
+        if (prevBtn) prevBtn.onclick = () => { if (activeCh > 0) { activeCh--; visited.add(activeCh); render(); } };
+        const nextBtn = document.getElementById('next-ch-btn');
+        if (nextBtn) nextBtn.onclick = () => { if (activeCh < CHAPTERS.length - 1) { activeCh++; visited.add(activeCh); render(); } };
+      }
+
+      document.getElementById('voice-toggle-btn').onclick = () => {
+        voiceOn = !voiceOn;
+        document.getElementById('voice-icon').textContent = voiceOn ? 'volume_up' : 'volume_off';
+        document.getElementById('voice-label').textContent = voiceOn ? 'Voice On' : 'Voice Off';
+      };
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

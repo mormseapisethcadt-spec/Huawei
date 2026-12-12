@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-bloo-sky: #69B9F4;
+  --color-bloo-sky-light: #EBF6FE;
+  --color-ruby: #E95268;
+  --color-ruby-light: #FDECEF;
+  --color-gold: #F2BD59;
+  --color-gold-light: #FEF8EB;
+  --color-success: #287A50;
+  --color-success-light: #EAF5EF;
+  --color-warning: #956515;
+  --color-warning-light: #FDF5E6;
+
+  --color-light-primary: #246BA9;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #E8F2FB;
+  --color-light-on-primary-container: #142A43;
+  --color-light-secondary: #7956BF;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #F2EEFA;
+  --color-light-on-secondary-container: #3B2273;
+  --color-light-tertiary: #087F8C;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #E6F6F8;
+  --color-light-on-tertiary-container: #044952;
+  --color-light-error: #B43B4D;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FBECEF;
+  --color-light-on-error-container: #6E1D29;
+
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8FAFC;
+  --color-light-surface-container: #F1F5F9;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-on-surface: #142A43;
+  --color-light-on-surface-variant: #40566B;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #DCE4EE;
+
+  --color-dark-surface: #142A43;
+  --color-dark-surface-container-lowest: #0D1B2C;
+  --color-dark-surface-container: #1C3552;
+  --color-dark-on-surface: #F8FAFC;
+  --color-dark-on-surface-variant: #CBD5E1;
+  --color-dark-outline: #94A3B8;
+  --color-dark-outline-variant: #2C4B6E;
+
+  --font-display: var(--font-outfit), sans-serif;
+  --font-headline: var(--font-outfit), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
+  --font-label: var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+@keyframes blooFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes blooBlink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.12); }
+}
+
+@keyframes blooThinkTilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+@keyframes blooWalk {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+@keyframes blooSpeak {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.45); }
+}
+
+@keyframes islandFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.bloo-float {
+  animation: blooFloat 3.2s ease-in-out infinite;
+}
+
+.bloo-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blooBlink 4.8s ease-in-out infinite;
+}
+
+.bloo-think-tilt {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: blooThinkTilt 3.4s ease-in-out infinite;
+}
+
+.bloo-walk {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: blooWalk 0.65s ease-in-out infinite;
+}
+
+.bloo-speak {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blooSpeak 0.34s ease-in-out infinite;
+}
+
+.island-float {
+  animation: islandFloat 4.4s ease-in-out infinite;
+}
+
+.island-float-alt {
+  animation: islandFloat 5.0s ease-in-out 1.1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloo-float,
+  .bloo-blink,
+  .bloo-think-tilt,
+  .bloo-walk,
+  .bloo-speak,
+  .island-float,
+  .island-float-alt {
+    animation: none !important;
+  }
+}
